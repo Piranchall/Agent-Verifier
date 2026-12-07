@@ -79,6 +79,22 @@ Gemini (`LLM_PROVIDER=gemini`), local Ollama models (`LLM_PROVIDER=ollama`) and 
 | Sandbox | Open http://localhost:8000/api/sandbox/check. It should return `"ok": true`. |
 | End-to-end, no key or Docker needed | `python scripts/smoke_test.py` |
 
+## Deploy on Render
+
+The repository includes a `Dockerfile` and a `render.yaml` Blueprint, so it can be hosted for remote participants.
+
+1. On [render.com](https://render.com): **New > Blueprint**, connect this repository, and enter your `GROQ_API_KEY` when asked.
+2. When the build finishes, open `https://<service>.onrender.com`. Session links work as locally, e.g. `https://<service>.onrender.com/?session=E01`.
+3. Download what was collected from `https://<service>.onrender.com/api/export?key=<EXPORT_KEY>`. Render generates the key; it is under **Environment** in the dashboard.
+
+How hosting differs from running locally:
+
+- **Sandbox.** Render can't run Docker inside Docker, so the agents' code is tested inside the app's own container (`SANDBOX=local`) by a user who cannot change the app's files, without the server's environment variables (so no API key), and with memory and CPU-time limits.
+- **Starting data.** `seed/` holds the study runs, their no-change baselines and their checkpoints, with no participant data. A server with an empty data folder copies it in at start, so the session links have runs to load.
+- **Free plan storage is temporary.** Files are lost on every restart or redeploy and when the service sleeps after 15 minutes without visitors, so download the data after each session. A paid instance with a persistent disk mounted at `/app/data` keeps it.
+- **Waking up.** The first visit after the service has slept takes about a minute.
+- **Study mode** is `off` in `render.yaml`. Turn it on in the dashboard only while running sessions with planted errors.
+
 ## Configuration
 
 All settings live in `.env`. The most common ones:
@@ -91,6 +107,7 @@ All settings live in `.env`. The most common ones:
 | `BASELINE_REPLAYS` | `3` | No-change replays used for comparison |
 | `RELEASE_ACTIONS` | `off` | Turns on the simulated release step |
 | `STUDY_MODE` | `off` | Allows planted errors for user studies |
+| `EXPORT_KEY` | not set | Enables downloading the collected data at `/api/export?key=...` |
 
 See [`.env.example`](.env.example) for the full list.
 
@@ -102,6 +119,7 @@ static/       Frontend: single-page UI
 scenarios/    Bug-fix tasks, each with visible and hidden tests and mock solutions
 scripts/      Calibration, baseline precomputation and smoke tests
 study/        Participant session plans
+seed/         Starting data for a fresh server: the study runs and their baselines
 ```
 
 ## Scenarios

@@ -69,9 +69,17 @@ TEST_TIMEOUT = int(_get("TEST_TIMEOUT", "40"))
 
 # --- Paths ---------------------------------------------------------------
 SCENARIO_DIR = ROOT / "scenarios"
-DATA_DIR = ROOT / "data"
+DATA_DIR = Path(_get("DATA_DIR", ROOT / "data"))
+# Starting data for a fresh server (e.g. Render, whose free disk is wiped on every
+# restart): if DATA_DIR has no runs yet, the contents of SEED_DIR are copied in first.
+SEED_DIR = Path(_get("SEED_DIR", ROOT / "seed"))
+# Lets the researcher download the collected data at /api/export?key=... (off when unset).
+EXPORT_KEY = _get("EXPORT_KEY")
 RUNS_DIR = DATA_DIR / "runs"
 VERIFY_DIR = DATA_DIR / "verifications"
 CHECKPOINT_DB = DATA_DIR / "checkpoints.sqlite"
+if SEED_DIR.is_dir() and not (RUNS_DIR.is_dir() and any(RUNS_DIR.glob("*.json"))):
+    import shutil
+    shutil.copytree(SEED_DIR, DATA_DIR, dirs_exist_ok=True)
 for d in (DATA_DIR, RUNS_DIR, VERIFY_DIR):
     d.mkdir(parents=True, exist_ok=True)

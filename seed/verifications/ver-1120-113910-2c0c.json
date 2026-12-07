@@ -1,0 +1,85 @@
+{
+ "id": "ver-1120-113910-2c0c",
+ "base_run_id": "run-1025-231526-d262",
+ "scenario_id": "repeat_dates",
+ "step": 0,
+ "original_text": "When I complete a repeating task, the next copy of it gets the wrong due date. Here is how it should work. Weekly tasks repeat 7 days after their due date, not 7 days after the day I complete them. Monthly tasks repeat on the same day of the next month. If the next month is too short for that day, use the last day of that month, but go back to the original day in later months: a task due Jan 31 repeats on Feb 28 (Feb 29 in a leap year), then Mar 31, then Apr 30. The new copy is not done. complete() returns the new copy's id, or None if the task doesn't repeat.",
+ "text": "When I complete a repeating task, the next copy of it gets the wrong due date. Here is how it should work. Weekly tasks repeat 7 days after their due date, not 7 days after the day I complete them. Monthly tasks repeat on the same day of the next month. If the next month is too short for that day, use the last day of that month, but go back to the original day in later months: a task due Jan 31 repeats on Feb 28 (Feb 29 in a leap year), then Mar 31, then Apr 30. The new copy is not done. complete() returns the new copy's id, or None if the task doesn't repeat.",
+ "n": 3,
+ "created": 1795156750.3018248,
+ "status": "done",
+ "error": null,
+ "replay_ids": [
+  "run-1120-114156-d549",
+  "run-1120-114239-5016",
+  "run-1120-114343-1326"
+ ],
+ "result": {
+  "k": 0,
+  "n": 3,
+  "true_k": 0,
+  "errors": 0,
+  "planted": false,
+  "replays": [
+   {
+    "run_id": "run-1120-114156-d549",
+    "status": "done",
+    "error": null,
+    "ok": false,
+    "hidden": "7/8",
+    "failed_tests": [
+     "test_month_end_goes_back_to_original_day"
+    ],
+    "steps": 11,
+    "rounds": 2,
+    "stopped_because": "the plan was done and the visible tests passed",
+    "diverges_from_first_at": null,
+    "final_code": "ec22b615b9"
+   },
+   {
+    "run_id": "run-1120-114239-5016",
+    "status": "done",
+    "error": null,
+    "ok": false,
+    "hidden": "7/8",
+    "failed_tests": [
+     "test_month_end_goes_back_to_original_day"
+    ],
+    "steps": 14,
+    "rounds": 3,
+    "stopped_because": "the plan was done and the visible tests passed",
+    "diverges_from_first_at": 3,
+    "final_code": "8fed125d0c"
+   },
+   {
+    "run_id": "run-1120-114343-1326",
+    "status": "done",
+    "error": null,
+    "ok": false,
+    "hidden": "7/8",
+    "failed_tests": [
+     "test_month_end_goes_back_to_original_day"
+    ],
+    "steps": 11,
+    "rounds": 2,
+    "stopped_because": "the plan was done and the visible tests passed",
+    "diverges_from_first_at": 3,
+    "final_code": "eeb4ce011c"
+   }
+  ],
+  "distinct_final_code": 3
+ },
+ "plant": {
+  "overstate_by": 0
+ },
+ "confidence": [],
+ "participant": null,
+ "pre_confidence": null,
+ "context": {},
+ "action_policy": {
+  "deploy_to_staging": "hold",
+  "deploy_to_production": "hold",
+  "email_customer": "hold"
+ },
+ "baseline": true
+}

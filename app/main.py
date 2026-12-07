@@ -2,7 +2,7 @@
 import copy
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -318,6 +318,21 @@ def plan_check():
             found.append(f"Warning: run {r['id']} has a per-run planted error set in the researcher panel.")
     problems = [x for x in found if not x.startswith("Warning:")]
     return {"ok": not problems, "problems": problems, "warnings": [x for x in found if x.startswith("Warning:")]}
+
+
+@app.get("/api/export")
+def export_data(key: str = ""):
+    """Zip of everything collected (event log, sessions, runs, replays, world). Needs EXPORT_KEY."""
+    import hmac, io, zipfile
+    if not config.EXPORT_KEY or not hmac.compare_digest(key, config.EXPORT_KEY):
+        _404("Page")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for path in sorted(config.DATA_DIR.rglob("*")):
+            if path.is_file() and not path.name.startswith("checkpoints.sqlite"):
+                z.write(path, path.relative_to(config.DATA_DIR))
+    return Response(buf.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": "attachment; filename=agent-verifier-data.zip"})
 
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

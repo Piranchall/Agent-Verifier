@@ -8,6 +8,7 @@ Local mode (SANDBOX=local): same runner in a temp folder with your own Python.
 Only for development without Docker; the agents' code is NOT isolated.
 """
 import json
+import os
 import subprocess
 import sys
 import uuid
@@ -19,6 +20,10 @@ MARKER = "@@RESULT@@"
 RUNNER = r'''
 import io, json, os, sys, tempfile, unittest
 payload = json.loads(sys.stdin.read())
+if payload.get("limits") and sys.platform.startswith("linux"):
+    import resource  # local mode on Linux: cap memory and CPU time of the agents' code
+    resource.setrlimit(resource.RLIMIT_AS, (512 * 1024 * 1024,) * 2)
+    resource.setrlimit(resource.RLIMIT_CPU, (payload["limits"],) * 2)
 work = tempfile.mkdtemp()
 for name, content in payload["files"].items():
     with open(os.path.join(work, name), "w", encoding="utf-8") as fh:
@@ -50,10 +55,15 @@ print("@@RESULT@@" + json.dumps(out))
 
 def run_tests(files, test_files):
     """files: {name: content}. test_files: list of test file names. Returns a result dict."""
-    payload = json.dumps({"files": files, "tests": [t.removesuffix(".py") for t in test_files]})
+    payload = json.dumps({"files": files, "tests": [t.removesuffix(".py") for t in test_files],
+                          "limits": config.TEST_TIMEOUT if config.SANDBOX == "local" else None})
     name = f"agentverify-{uuid.uuid4().hex[:10]}"
+    env = None
     if config.SANDBOX == "local":
-        cmd = [sys.executable, "-c", RUNNER]
+        cmd = [sys.executable, "-I", "-c", RUNNER]
+        # The agents' code gets no API keys or other settings from the server's environment.
+        env = {"PATH": os.environ.get("PATH", ""), "PYTHONIOENCODING": "utf-8",
+               "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}
     else:
         cmd = [
             "docker", "run", "--rm", "-i", "--name", name,
@@ -63,7 +73,7 @@ def run_tests(files, test_files):
     try:
         proc = subprocess.run(
             cmd, input=payload, capture_output=True, text=True,
-            timeout=config.TEST_TIMEOUT, encoding="utf-8",
+            timeout=config.TEST_TIMEOUT, encoding="utf-8", env=env,
         )
     except FileNotFoundError:
         return _error("Docker was not found. Start Docker Desktop, or set SANDBOX=local in .env.")

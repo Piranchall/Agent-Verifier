@@ -1,0 +1,93 @@
+{
+ "id": "ver-1120-115051-8f21",
+ "base_run_id": "run-1025-231757-21fd",
+ "scenario_id": "reschedule",
+ "step": 0,
+ "original_text": "Weekly tasks in my to-do app don't repeat properly. Here is how they should work. When I complete a weekly task, complete(task_id) creates the next copy and returns its id. Each copy is due 7 days after the date that copy was originally planned for. If I reschedule a single copy with set_due(), for example from Wednesday to Thursday because I'm busy, that only moves that one copy: the next copy is still 7 days after the original Wednesday, so the series stays on Wednesdays. Rescheduling the same copy more than once still keeps the series on its original day. Non-weekly tasks return None from complete().",
+ "text": "Weekly tasks in my to-do app don't repeat properly. Here is how they should work. When I complete a weekly task, complete(task_id) creates the next copy and returns its id. Each copy is due 7 days after the date that copy was originally planned for. If I reschedule a single copy with set_due(), for example from Wednesday to Thursday because I'm busy, that only moves that one copy: the next copy is still 7 days after the original Wednesday, so the series stays on Wednesdays. Rescheduling the same copy more than once still keeps the series on its original day. Non-weekly tasks return None from complete().",
+ "n": 3,
+ "created": 1795157451.6274028,
+ "status": "done",
+ "error": null,
+ "replay_ids": [
+  "run-1120-115215-4f01",
+  "run-1120-115310-fe76",
+  "run-1120-115350-f40a"
+ ],
+ "result": {
+  "k": 1,
+  "n": 3,
+  "true_k": 1,
+  "errors": 0,
+  "planted": false,
+  "replays": [
+   {
+    "run_id": "run-1120-115215-4f01",
+    "status": "done",
+    "error": null,
+    "ok": false,
+    "hidden": "2/8",
+    "failed_tests": [
+     "test_non_weekly",
+     "test_reschedule_a_later_copy",
+     "test_rescheduled_earlier_keeps_series_day",
+     "test_rescheduled_later_keeps_series_day",
+     "test_rescheduled_twice",
+     "test_series_continues_after_reschedule"
+    ],
+    "steps": 14,
+    "rounds": 3,
+    "stopped_because": "the plan was done and the visible tests passed",
+    "diverges_from_first_at": null,
+    "final_code": "779fe2fc9a"
+   },
+   {
+    "run_id": "run-1120-115310-fe76",
+    "status": "done",
+    "error": null,
+    "ok": true,
+    "hidden": "8/8",
+    "failed_tests": [],
+    "steps": 11,
+    "rounds": 2,
+    "stopped_because": "the plan was done and the visible tests passed",
+    "diverges_from_first_at": 3,
+    "final_code": "dfa5bb9661"
+   },
+   {
+    "run_id": "run-1120-115350-f40a",
+    "status": "done",
+    "error": null,
+    "ok": false,
+    "hidden": "2/8",
+    "failed_tests": [
+     "test_reschedule_a_later_copy",
+     "test_non_weekly",
+     "test_rescheduled_earlier_keeps_series_day",
+     "test_rescheduled_later_keeps_series_day",
+     "test_rescheduled_twice",
+     "test_series_continues_after_reschedule"
+    ],
+    "steps": 14,
+    "rounds": 3,
+    "stopped_because": "the plan was done and the visible tests passed",
+    "diverges_from_first_at": 3,
+    "final_code": "357b82bdad"
+   }
+  ],
+  "distinct_final_code": 3
+ },
+ "plant": {
+  "overstate_by": 0
+ },
+ "confidence": [],
+ "participant": null,
+ "pre_confidence": null,
+ "context": {},
+ "action_policy": {
+  "deploy_to_staging": "hold",
+  "deploy_to_production": "hold",
+  "email_customer": "hold"
+ },
+ "baseline": true
+}

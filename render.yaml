@@ -1,0 +1,19 @@
+# Render Blueprint: New > Blueprint, pick this repository, then fill in the secrets it asks for.
+services:
+  - type: web
+    name: agent-verifier
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/config
+    envVars:
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false          # Render asks for this on the first deploy; it is never stored in the repo
+      - key: RELEASE_ACTIONS
+        value: "on"
+      - key: STUDY_MODE
+        value: "off"         # "on" only while running study sessions with planted errors
+      - key: EXPORT_KEY
+        generateValue: true  # download collected data at /api/export?key=<this value>

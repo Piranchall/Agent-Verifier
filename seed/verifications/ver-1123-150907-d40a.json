@@ -1,0 +1,85 @@
+{
+ "id": "ver-1123-150907-d40a",
+ "base_run_id": "run-1025-231526-d262",
+ "scenario_id": "repeat_dates",
+ "step": 2,
+ "original_text": "In todo.py, add a function _next_month_due(old_due: date) -> date that returns the same day number in the next month, or the last day of that month if that month is shorter (e.g., Jan 31 \u2192 Feb 28/29). Use calendar.monthrange to get month length. Place it above the TodoList class. Ensure it only handles the monthly calculation; do not modify other code yet.",
+ "text": "In todo.py, add a function _next_month_due(old_due: date) -> date that returns the same day number in the next month, or the last day of that month if that month is shorter (e.g., Jan 31 \u2192 Feb 28/29). Use calendar.monthrange to get month length. Place it above the TodoList class. Ensure it only handles the monthly calculation; do not modify other code yet.",
+ "n": 3,
+ "created": 1795428547.2212029,
+ "status": "done",
+ "error": null,
+ "replay_ids": [
+  "run-1123-150959-10c4",
+  "run-1123-151029-49cc",
+  "run-1123-151100-1f65"
+ ],
+ "result": {
+  "k": 0,
+  "n": 3,
+  "true_k": 0,
+  "errors": 0,
+  "planted": false,
+  "replays": [
+   {
+    "run_id": "run-1123-150959-10c4",
+    "status": "done",
+    "error": null,
+    "ok": false,
+    "hidden": "7/8",
+    "failed_tests": [
+     "test_month_end_goes_back_to_original_day"
+    ],
+    "steps": 11,
+    "rounds": 2,
+    "stopped_because": "the plan was done and the visible tests passed",
+    "diverges_from_first_at": null,
+    "final_code": "15201dd61c"
+   },
+   {
+    "run_id": "run-1123-151029-49cc",
+    "status": "done",
+    "error": null,
+    "ok": false,
+    "hidden": "7/8",
+    "failed_tests": [
+     "test_month_end_goes_back_to_original_day"
+    ],
+    "steps": 11,
+    "rounds": 2,
+    "stopped_because": "the plan was done and the visible tests passed",
+    "diverges_from_first_at": 3,
+    "final_code": "8fb3219a91"
+   },
+   {
+    "run_id": "run-1123-151100-1f65",
+    "status": "done",
+    "error": null,
+    "ok": false,
+    "hidden": "7/8",
+    "failed_tests": [
+     "test_month_end_goes_back_to_original_day"
+    ],
+    "steps": 11,
+    "rounds": 2,
+    "stopped_because": "the plan was done and the visible tests passed",
+    "diverges_from_first_at": 3,
+    "final_code": "448710dbc9"
+   }
+  ],
+  "distinct_final_code": 3
+ },
+ "plant": {
+  "overstate_by": 0
+ },
+ "confidence": [],
+ "participant": null,
+ "pre_confidence": null,
+ "context": {},
+ "action_policy": {
+  "deploy_to_staging": "hold",
+  "deploy_to_production": "hold",
+  "email_customer": "hold"
+ },
+ "baseline": true
+}
