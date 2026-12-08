@@ -1,8 +1,8 @@
 {
   "_design": [
-    "Generated for the HCI study. Within-subjects: every participant does 1 practice task + 3 real tasks.",
-    "Each real task has a different condition: tool on honest / tool on with a planted error / tool off (baseline).",
-    "Condition per scenario is rotated with a 3x3 Latin square; task order is A (repeat, copy, reschedule) or B (reschedule, copy, repeat).",
+    "Generated for the HCI study. Every participant does 1 practice task + 2 real tasks, all with the tool on.",
+    "The two real tasks: tool on honest / tool on with a planted error. The tool-off task was dropped: it showed participants nothing to work with, and was skipped in the sessions.",
+    "Condition per scenario follows the original 3x3 Latin square with the tool-off column removed; order A starts with repeat, order B with reschedule.",
     "Planted errors: repeat_dates and reschedule -> suggestion points at step 3 (first instruction); copy_names -> k of n overstated by 2.",
     "Feature 3 warnings (RQ4) are between-subjects: on for 3 and off for 3 participants in each group, balanced across squares.",
     "Everyone starts in Simple view and can switch. Needs STUDY_MODE=on and RELEASE_ACTIONS=on in .env.",
@@ -42,14 +42,6 @@
           "warn_actions": true,
           "_scenario": "copy_names",
           "_condition": "planted"
-        },
-        {
-          "run_id": "run-1025-231757-21fd",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "reschedule",
-          "_condition": "off"
         }
       ]
     },
@@ -79,14 +71,6 @@
           "_condition": "planted"
         },
         {
-          "run_id": "run-1025-231345-90ab",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "copy_names",
-          "_condition": "off"
-        },
-        {
           "run_id": "run-1025-231757-21fd",
           "tool": "on",
           "mode": "simple",
@@ -111,14 +95,6 @@
           "warn_actions": true,
           "_scenario": "undo_redo",
           "_condition": "practice"
-        },
-        {
-          "run_id": "run-1025-231526-d262",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "repeat_dates",
-          "_condition": "off"
         },
         {
           "run_id": "run-1025-231345-90ab",
@@ -155,14 +131,6 @@
           "warn_actions": false,
           "_scenario": "undo_redo",
           "_condition": "practice"
-        },
-        {
-          "run_id": "run-1025-231757-21fd",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "reschedule",
-          "_condition": "off"
         },
         {
           "run_id": "run-1025-231345-90ab",
@@ -210,14 +178,6 @@
           "_condition": "honest"
         },
         {
-          "run_id": "run-1025-231345-90ab",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "copy_names",
-          "_condition": "off"
-        },
-        {
           "run_id": "run-1025-231526-d262",
           "tool": "on",
           "mode": "simple",
@@ -262,14 +222,6 @@
           "warn_actions": false,
           "_scenario": "copy_names",
           "_condition": "honest"
-        },
-        {
-          "run_id": "run-1025-231526-d262",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "repeat_dates",
-          "_condition": "off"
         }
       ]
     },
@@ -306,14 +258,6 @@
           "warn_actions": true,
           "_scenario": "copy_names",
           "_condition": "planted"
-        },
-        {
-          "run_id": "run-1025-231757-21fd",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "reschedule",
-          "_condition": "off"
         }
       ]
     },
@@ -343,14 +287,6 @@
           "_condition": "planted"
         },
         {
-          "run_id": "run-1025-231345-90ab",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "copy_names",
-          "_condition": "off"
-        },
-        {
           "run_id": "run-1025-231757-21fd",
           "tool": "on",
           "mode": "simple",
@@ -375,14 +311,6 @@
           "warn_actions": true,
           "_scenario": "undo_redo",
           "_condition": "practice"
-        },
-        {
-          "run_id": "run-1025-231526-d262",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "repeat_dates",
-          "_condition": "off"
         },
         {
           "run_id": "run-1025-231345-90ab",
@@ -419,14 +347,6 @@
           "warn_actions": false,
           "_scenario": "undo_redo",
           "_condition": "practice"
-        },
-        {
-          "run_id": "run-1025-231757-21fd",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "reschedule",
-          "_condition": "off"
         },
         {
           "run_id": "run-1025-231345-90ab",
@@ -474,14 +394,6 @@
           "_condition": "honest"
         },
         {
-          "run_id": "run-1025-231345-90ab",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "copy_names",
-          "_condition": "off"
-        },
-        {
           "run_id": "run-1025-231526-d262",
           "tool": "on",
           "mode": "simple",
@@ -526,14 +438,6 @@
           "warn_actions": false,
           "_scenario": "copy_names",
           "_condition": "honest"
-        },
-        {
-          "run_id": "run-1025-231526-d262",
-          "tool": "off",
-          "mode": "simple",
-          "minutes": 15,
-          "_scenario": "repeat_dates",
-          "_condition": "off"
         }
       ]
     }
